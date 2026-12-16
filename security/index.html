@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security: Produco</title>
+<meta name="description" content="How Produco looks after agencies&#x27; data: kept in the UK on Azure, each agency kept apart, two-step verification, support access only when granted, a full audit trail, and what isn&#x27;t certified yet.">
+<link rel="canonical" href="https://produco.live/security/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Security: Produco">
+<meta property="og:description" content="How Produco looks after agencies&#x27; data: kept in the UK on Azure, each agency kept apart, two-step verification, support access only when granted, a full audit trail, and what isn&#x27;t certified yet.">
+<meta property="og:image" content="https://produco.live/stage.jpg">
+<meta property="og:url" content="https://produco.live/security/">
+<meta name="theme-color" content="#0B0F1E">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Produco: home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pa" gradientUnits="userSpaceOnUse" x1="20" y1="96" x2="30" y2="20"><stop offset="0" stop-color="#6D28FF"/><stop offset="1" stop-color="#D946EF"/></linearGradient><linearGradient id="pb" gradientUnits="userSpaceOnUse" x1="34" y1="62" x2="86" y2="12"><stop offset="0" stop-color="#FF3D88"/><stop offset=".6" stop-color="#FF7A3D"/><stop offset="1" stop-color="#FFB232"/></linearGradient></defs><path d="M16 30 L36 20 L36 94 L16 84 Z" fill="url(#pa)"/><path d="M36 12 C66 2 92 18 86 44 C81 64 58 72 36 66 L36 48 C50 51 64 47 66 38 C68 29 54 25 36 31 Z" fill="url(#pb)"/><path d="M36 48 L36 66 L25 60 Z" fill="#0B0F1E" fill-opacity=".28"/></svg><span>produco<i>.</i></span></a>
+    <nav aria-label="Main"><a href="../#product">Product</a><a href="../security/" aria-current="page">Security</a><a class="btn small" href="mailto:neil.warburton@produco.live?subject=Produco%20demo">Ask for a demo</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page-head">
+  <p class="kicker">Security</p>
+  <h1 style="font-size:clamp(40px,6vw,64px)">How Produco looks after your data</h1>
+  <p class="lede">What Produco does today, and what it doesn't do yet.</p>
+</div>
+<section style="padding-top:8px">
+  <div class="wrap prose">
+    <h2>Where your data is kept</h2>
+    <p>Produco is built to run on Microsoft Azure, with each agency's data kept in the United Kingdom (Azure UK South). The sign-in page lists every service that can receive your data, and where, before anyone signs in.</p>
+    <p>If an Admin switches on the optional AI features, the text sent for an answer is processed by the AI provider, which may be outside the UK. The sign-in page says where. They are off until an Admin switches them on.</p>
+
+    <h2>Each agency on its own</h2>
+    <p>Every agency's records are kept apart in the application and again in the database itself, where row-level security means a request for one agency can only read that agency's rows.</p>
+
+    <h2>Signing in</h2>
+    <ul>
+      <li>A one-time code by email, or a Microsoft 365 or Google account. Produco keeps no passwords.</li>
+      <li>Two-step verification with an authenticator app, with single-use recovery codes. It's required for Agency Admins, and an Admin can require it for everyone.</li>
+      <li>Five wrong codes stop sign-in codes for that account for 15 minutes.</li>
+      <li>Sign out everywhere ends every session on every device.</li>
+      <li>Clients approve through a link, with a one-time code sent to the named approver. A forwarded link can only look.</li>
+    </ul>
+
+    <h2>Who can see what</h2>
+    <p>Five roles, from Agency Admin to Freelancer, each seeing what their work needs. Rate cards and freelancer paperwork are for Producers, Department Leads and Admins. Freelancers see their own time and the cuts they're reviewing.</p>
+    <p><strong>Produco's own support staff can't open your agency</strong> unless an Admin grants access. Access is read-only, lasts a few days at most, and every page support opens is written to your audit trail.</p>
+
+    <h2>A record of what happened</h2>
+    <p>The audit trail records sign-ins, settings changes, people, exports and deletions, kept for two years. Admins can read and download it.</p>
+
+    <h2>Your data stays yours</h2>
+    <ul>
+      <li>An Admin can export everything at any time as one download: projects, people, records, history, the audit trail and every uploaded file.</li>
+      <li>Things deleted by mistake can be put back for 30 days.</li>
+      <li>An Admin can ask for the whole agency to be deleted. It goes after 30 days, and can be stopped until then. Backups age out 35 days after that.</li>
+    </ul>
+
+    <h2>What we don't have yet</h2>
+    <div class="callout"><p>Produco is young, and we'd rather say so than imply otherwise.</p></div>
+    <ul>
+      <li><strong>No certifications yet.</strong> Produco isn't certified to ISO 27001, SOC 2 or Cyber Essentials.</li>
+      <li><strong>No independent penetration test yet.</strong></li>
+      <li><strong>Not yet:</strong> passkeys, SAML single sign-on, SCIM provisioning, or an Admin setting that makes your agency sign in only through Microsoft or Google.</li>
+    </ul>
+    <p>If your security team has a questionnaire, send it to us and we'll answer it in full.</p>
+
+    <h2>Reporting a problem</h2>
+    <p>If you think you've found a security issue, email <a href="mailto:neil.warburton@produco.live?subject=Security">neil.warburton@produco.live</a>. We'll reply, keep you told, and won't take action against good-faith research. Our <a href="../.well-known/security.txt">security.txt</a> has the details.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Produco</span>
+    <nav aria-label="Footer"><a href="../security/">Security</a><a href="../privacy/">Privacy</a><a href="mailto:neil.warburton@produco.live">Contact</a></nav>
+  </div>
+</footer>
+</body>
+</html>

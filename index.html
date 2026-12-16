@@ -3,63 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Produco</title>
-<meta name="description" content="Produco is one platform for agencies that run live events: plan, people, budget, content and the show, with Produco Draw for room layouts and Produco Lumo for lighting looks.">
+<title>Produco: production software for live events agencies</title>
+<meta name="description" content="One platform for agencies that run live events: plan, people, budget, content approvals and the show, with Produco Draw for rooms and Produco Lumo for lighting looks.">
 <link rel="canonical" href="https://produco.live/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Produco">
-<meta property="og:description" content="Production, re-imagined. One platform for agencies that run live events.">
+<meta property="og:title" content="Produco: production software for live events agencies">
+<meta property="og:description" content="One platform for agencies that run live events: plan, people, budget, content approvals and the show, with Produco Draw for rooms and Produco Lumo for lighting looks.">
 <meta property="og:image" content="https://produco.live/stage.jpg">
 <meta property="og:url" content="https://produco.live/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<style>
-:root { --bg: #0B0F1E; --fg: #F3F1FA; --muted: #C9C5D6; --line: rgba(255,255,255,.14); --pink: #FF3D88; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { color-scheme: dark; }
-body { background: var(--bg); color: var(--fg); font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
-.hero { position: relative; flex: 1; display: flex; align-items: center; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: 0; background: url("stage.jpg") center / cover no-repeat; opacity: .5; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,15,30,.96) 0, rgba(11,15,30,.82) 45%, rgba(11,15,30,.35) 100%), linear-gradient(180deg, rgba(11,15,30,0) 60%, var(--bg) 100%); }
-.wrap { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding-block: 72px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-.logo { display: inline-flex; align-items: center; gap: .35em; font-weight: 700; font-size: 34px; letter-spacing: -.03em; line-height: 1; }
-.logo svg { width: 1.25em; height: 1.25em; }
-.logo i { font-style: normal; color: var(--pink); }
-h1 { font-size: clamp(44px, 8vw, 92px); font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-top: 56px; text-wrap: balance; }
-h1 span { background: linear-gradient(100deg, #B26BFF, #FF3D88 45%, #FF7A3D 75%, #FFB232); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lede { font-size: clamp(18px, 2.2vw, 23px); color: var(--muted); max-width: 640px; margin-top: 26px; }
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 56px; max-width: 900px; }
-.three div { border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; background: rgba(22,26,48,.72); }
-.three b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
-.three b em { font-style: normal; font-weight: 600; background: linear-gradient(110deg, #FF3D88, #FF7A3D); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.three p { color: var(--muted); font-size: 16px; margin-top: 6px; }
-.cta { display: inline-block; margin-top: 44px; padding: 16px 26px; border-radius: 999px; font-weight: 700; font-size: 17px; color: #0B0F1E; text-decoration: none; background: linear-gradient(110deg, #FF3D88, #FF7A3D 70%, #FFB232); }
-.cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.mail { display: block; margin-top: 14px; color: var(--muted); font-size: 15px; }
-.mail a { color: var(--fg); }
-footer { position: relative; z-index: 1; color: #8E8AA8; font-size: 14px; padding-block: 22px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); max-width: 1120px; width: 100%; margin: 0 auto; }
-@media (max-width: 720px) { .three { grid-template-columns: 1fr; } .wrap { padding-block: 48px; } h1 { margin-top: 40px; } .hero::after { background: linear-gradient(180deg, rgba(11,15,30,.9), rgba(11,15,30,.86) 70%, var(--bg)); } }
-</style>
+<meta name="theme-color" content="#0B0F1E">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<main class="hero">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
   <div class="wrap">
-    <div class="logo" role="img" aria-label="Produco">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pa" gradientUnits="userSpaceOnUse" x1="20" y1="96" x2="30" y2="20"><stop offset="0" stop-color="#6D28FF"/><stop offset="1" stop-color="#D946EF"/></linearGradient><linearGradient id="pb" gradientUnits="userSpaceOnUse" x1="34" y1="62" x2="86" y2="12"><stop offset="0" stop-color="#FF3D88"/><stop offset=".6" stop-color="#FF7A3D"/><stop offset="1" stop-color="#FFB232"/></linearGradient></defs><path d="M16 30 L36 20 L36 94 L16 84 Z" fill="url(#pa)"/><path d="M36 12 C66 2 92 18 86 44 C81 64 58 72 36 66 L36 48 C50 51 64 47 66 38 C68 29 54 25 36 31 Z" fill="url(#pb)"/><path d="M36 48 L36 66 L25 60 Z" fill="#0B0F1E" fill-opacity=".28"/></svg>
-      <span>produco<i>.</i></span>
-    </div>
-    <h1>Production, <span>re-imagined.</span></h1>
-    <p class="lede">One platform for agencies that run live events. Plan the project, book the people, hold the budget, review the content and call the show, all from the same place.</p>
-    <div class="three">
-      <div><b>Produco</b><p>Runs the production, from the first brief to the show report.</p></div>
-      <div><b>Produco <em>Draw</em></b><p>Lays out the room to scale, in 2D, 3D and photoreal.</p></div>
-      <div><b>Produco <em>Lumo</em></b><p>Lights the render, so the look is agreed before the rig goes in.</p></div>
-    </div>
-    <a class="cta" href="mailto:neil.warburton@produco.live?subject=Produco%20demo">Ask for a demo</a>
-    <span class="mail">or write to <a href="mailto:neil.warburton@produco.live">neil.warburton@produco.live</a></span>
+    <a class="logo" href="./" aria-label="Produco: home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pa" gradientUnits="userSpaceOnUse" x1="20" y1="96" x2="30" y2="20"><stop offset="0" stop-color="#6D28FF"/><stop offset="1" stop-color="#D946EF"/></linearGradient><linearGradient id="pb" gradientUnits="userSpaceOnUse" x1="34" y1="62" x2="86" y2="12"><stop offset="0" stop-color="#FF3D88"/><stop offset=".6" stop-color="#FF7A3D"/><stop offset="1" stop-color="#FFB232"/></linearGradient></defs><path d="M16 30 L36 20 L36 94 L16 84 Z" fill="url(#pa)"/><path d="M36 12 C66 2 92 18 86 44 C81 64 58 72 36 66 L36 48 C50 51 64 47 66 38 C68 29 54 25 36 31 Z" fill="url(#pb)"/><path d="M36 48 L36 66 L25 60 Z" fill="#0B0F1E" fill-opacity=".28"/></svg><span>produco<i>.</i></span></a>
+    <nav aria-label="Main"><a href="#product" aria-current="page">Product</a><a href="security/">Security</a><a class="btn small" href="mailto:neil.warburton@produco.live?subject=Produco%20demo">Ask for a demo</a></nav>
   </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">Production, <span>re-imagined.</span></h1>
+    <p class="lede">One platform for agencies that run live events. Plan the project, book the people, hold the budget, get the content approved and call the show, all from the same place.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:neil.warburton@produco.live?subject=Produco%20demo">Ask for a demo</a>
+      <a class="btn ghost" href="#product">See what it does</a>
+    </div>
+    <p class="note" style="margin-top:18px">Produco is in a closed beta: agencies join by invitation.</p>
+  </div>
+</section>
+
+<section id="product" aria-labelledby="product-title">
+  <div class="wrap">
+    <p class="kicker">The product</p>
+    <h2 id="product-title">From the first brief to the show report, in one place</h2>
+    <p class="sub">Most agencies run a production across a project tool, a resourcing spreadsheet, a budget workbook, email chains for approvals and a running order in another file. Produco puts them together, so a change in one is seen in the others.</p>
+  <div class="feature">
+    <div class="copy">
+      <p class="kicker">Every project, every morning</p>
+      <h3 style="font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15">Know where each production stands</h3>
+      <p>Each project opens on a briefing: days to go, its status, and what needs attention, ranked, each with an owner and a decide-by date. Agency check lists every live project, the one in most trouble first.</p>
+      <ul><li>A plan with a due list, a timeline and dependencies</li><li>Paste a list from an email or spreadsheet to make tasks; import from Monday, Asana or Wrike exports</li><li>Approvals, actions, risks and change control in registers beside the plan</li><li>Checks that warn you, say, when an approval lands after the tech rehearsal</li></ul>
+    </div>
+    <figure>
+      <img class="shot" src="assets/screens/overview.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="A project&#x27;s overview in Produco: days to go, status and a ranked list of what needs attention">
+      <figcaption>Produco, with sample data.</figcaption>
+    </figure>
+  </div>
+  <div class="feature">
+    <div class="copy">
+      <p class="kicker">People</p>
+      <h3 style="font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15">See who's free before you promise a date</h3>
+      <p>Plan each role week by week in days, against actuals, and lock it as the budget. Across the agency, one booking grid shows who is on what and finds capacity.</p>
+      <ul><li>Agency-wide bookings, with holds and capacity</li><li>Freelancer paperwork tracked: contract, right to work, tax status</li><li>Freelancers and client approvers never take a paid seat</li><li>Weekly timesheets, approved by producers and checked against the plan</li></ul>
+    </div>
+    <figure>
+      <img class="shot" src="assets/screens/resourcing.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Agency resourcing in Produco: people by week, with bookings and capacity">
+      <figcaption>Produco, with sample data.</figcaption>
+    </figure>
+  </div>
+  <div class="feature">
+    <div class="copy">
+      <p class="kicker">Money</p>
+      <h3 style="font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15">A budget that knows the margin</h3>
+      <p>Estimate, approved budget, forecast and margin in one view, in any currency. Compare supplier quotes side by side, follow receipts, then reconcile and close.</p>
+      <ul><li>Agency fees from your rate cards</li><li>Show the client the sell side only, on screen</li><li>Commercial view of margin across every project</li><li>Invoices exported for Xero or QuickBooks</li></ul>
+    </div>
+    <figure>
+      <img class="shot" src="assets/screens/budget.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="A project budget in Produco: approved cost, forecast and margin by category">
+      <figcaption>Produco, with sample data.</figcaption>
+    </figure>
+  </div>
+  <div class="feature">
+    <div class="copy">
+      <p class="kicker">Design, content and video</p>
+      <h3 style="font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15">Approvals without the email chain</h3>
+      <p>Keep every design with its versions, review it with the team, and present it to the client full screen, recording each decision as you go.</p>
+      <ul><li>Cut review with timed notes, drawn on the frame</li><li>Storyboards, shoot schedules and deliverables, checked against the screens' pixel map</li><li>Files linked from SharePoint, OneDrive or Google Drive</li><li>Frame.io notes, synced when you choose</li></ul>
+    </div>
+    <figure>
+      <img class="shot" src="assets/screens/video.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Cut review in Produco: a video frame with timed notes">
+      <figcaption>Produco, with sample data.</figcaption>
+    </figure>
+  </div>
+  <div class="feature">
+    <div class="copy">
+      <p class="kicker">Show day</p>
+      <h3 style="font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15">Call the show from the running order</h3>
+      <p>Build the running order and cues, or import them from a spreadsheet, then run it live against the venue clock.</p>
+      <ul><li>Each department sees its own cues on a tablet, and keeps them if the signal drops</li><li>A confidence display for presenters, opened with a code</li><li>Rehearsal notes tied to cue numbers</li><li>Call sheets, crew and rooming lists, and the tech pack in the onsite schedule</li></ul>
+    </div>
+    <figure>
+      <img class="shot" src="assets/screens/show.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="A running order in Produco, with each cue for audio, video and lighting">
+      <figcaption>Produco, with sample data.</figcaption>
+    </figure>
+  </div>
+  <div class="feature">
+    <div class="copy">
+      <p class="kicker">Sustainability</p>
+      <h3 style="font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15">Carbon you can report on</h3>
+      <p>Estimate an event's footprint from the plan, replace the estimates with measured figures as they come in, then lock the report for the client.</p>
+      <ul><li>The nine categories and three tiers of the Net Zero Carbon Events guidance</li><li>Attendee travel, and host cities compared</li><li>An action plan, with owners</li><li>Switch it on in Settings when your agency wants it</li></ul>
+    </div>
+    <figure>
+      <img class="shot" src="assets/screens/carbon.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="The carbon footprint of an event in Produco, by category">
+      <figcaption>Produco, with sample data.</figcaption>
+    </figure>
+  </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="clients-title">
+  <div class="wrap">
+    <p class="kicker">Your clients</p>
+    <h2 id="clients-title">Clients sign off without another login</h2>
+    <p class="sub">Each client gets a link in your agency's branding. They see what's waiting for them, and approve or ask for changes there.</p>
+    <div class="grid3">
+      <div class="card"><h3>Named approvers</h3><p>Each approval needs a one-time code sent to a named person, so a forwarded link can only look.</p></div>
+      <div class="card"><h3>What they approve</h3><p>Designs, video cuts with timed notes, storyboards, the estimate, the plan and the running order.</p></div>
+      <div class="card"><h3>After the event</h3><p>A report for the client, drafted from the project's own records, approved inside the agency before it goes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="studio-title">
+  <div class="wrap">
+    <p class="kicker">The studio</p>
+    <h2 id="studio-title">See the room, and the look, before the build</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Produco <span class="grad">Draw</span></h3>
+        <p>Lay the room out to scale from the venue's plan or a photo: staging, LED, seating and set pieces, in plan, front, side, 3D and from any seat. Check capacity, sightlines, exits and step-free routes, then render it for the client.</p>
+        <p>Brings in venue DXF and PDF plans, MVR from the lighting designer, and SketchUp or glTF models. Sends out PDF packs for the client and the venue, technical drawings, DXF, MVR and fly-through video.</p>
+      </div>
+      <div class="card">
+        <h3>Produco <span class="grad">Lumo</span></h3>
+        <p>Light a render of the stage in real time, build the looks into cues with the show's music, and export them as video or stills.</p>
+        <p>Inside a project, each look is linked to its cues, content and decisions. The client marks the look they prefer on their link.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">The picture at the top of this page is a render from Produco Draw, of a fictional event.</p>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="fit-title">
+  <div class="wrap">
+    <p class="kicker">How it fits</p>
+    <h2 id="fit-title">Built around how agencies work</h2>
+    <div class="grid3">
+      <div class="card"><h3>Sign in your way</h3><p>A code by email, so there's no password to remember, or your Microsoft 365 or Google account. Two-step verification for Admins, and for everyone if you choose.</p></div>
+      <div class="card"><h3>Roles that match the team</h3><p>Agency Admin, Department Lead, Producer, Team Member and Freelancer, each seeing what their job needs.</p></div>
+      <div class="card"><h3>Ask, with the source</h3><p>Optional AI answers questions from your own records, with a link to each one, and says when it can't find something. It's off until an Admin switches it on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <h2 id="close-title">See it with one of your own productions</h2>
+    <p class="sub" style="margin-inline:auto">A demo takes about 30 minutes. Bring a live project, and we'll walk it through Produco.</p>
+    <p class="note" style="margin-top:10px">Priced per staff seat, with every module included. Freelancers and client approvers are always free. We'll go through pricing in the demo.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:neil.warburton@produco.live?subject=Produco%20demo">Ask for a demo</a>
+      <a class="btn ghost" href="security/">How we keep data safe</a>
+    </div>
+  </div>
+</section>
 </main>
-<footer>© 2026 Produco. The picture is a render from Produco Draw, with a fictional event.</footer>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Produco</span>
+    <nav aria-label="Footer"><a href="security/">Security</a><a href="privacy/">Privacy</a><a href="mailto:neil.warburton@produco.live">Contact</a></nav>
+  </div>
+</footer>
 </body>
 </html>
