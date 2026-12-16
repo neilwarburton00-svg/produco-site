@@ -1,0 +1,5 @@
+Contact: mailto:neil.warburton@produco.live
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://produco.live/.well-known/security.txt
+Policy: https://produco.live/security/
